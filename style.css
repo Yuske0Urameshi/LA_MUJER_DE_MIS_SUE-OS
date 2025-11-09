@@ -1,0 +1,118 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Poppins", sans-serif;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CONTENEDOR CENTRADO */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* TARJETA */
+.card {
+    text-align: center;
+    background: #ffbdcf;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 0 30px rgba(255, 0, 102, 0.6);
+    animation: glow 2s infinite alternate ease-in-out;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 15px rgba(255, 0, 150, 0.4); }
+    to { box-shadow: 0 0 35px rgba(255, 0, 150, 1); }
+}
+
+.photo img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ff4da6;
+}
+
+.card h2 {
+    font-size: 28px;
+    margin-top: 15px;
+    color: #ff006f;
+    font-weight: 700;
+}
+
+/* PALABRAS Y EMOJIS CAYENDO (con brillo + caída suave) */
+.falling {
+    position: absolute;
+    pointer-events: none;
+    opacity: 1;
+    font-weight: bold;
+    font-family: "Comic Sans MS", "Segoe UI", sans-serif;
+    text-shadow: 0 0 8px rgba(255, 105, 180, 0.9);
+    z-index: 1000; /* asegurar que esté encima de todo */
+}
+
+/* Animación de caída */
+@keyframes caer {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(120vh); }
+}
+
+/* Animación de brillo */
+@keyframes brillo {
+    from { filter: drop-shadow(0 0 2px #ff7bb8); }
+    to { filter: drop-shadow(0 0 10px #ff006f); }
+}
+
+/* Corazones al tocar */
+.tocar {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    animation: pop 1s ease forwards;
+    pointer-events: none;
+    z-index: 2000; /* encima de todo */
+}
+
+@keyframes pop {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+
+/* CORAZONES AL TOCAR CON ANIMACIÓN */
+.tocar {
+    position: fixed;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    animation: pop 1s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+/* TRANSICIÓN SUAVE AL CARGAR */
+.fade-in {
+    opacity: 0;
+    transform: scale(0.92);
+    animation: aparecer 1.6s ease forwards;
+}
+
+@keyframes aparecer {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
